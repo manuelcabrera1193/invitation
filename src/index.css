@@ -1,0 +1,68 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-pink-pastel: #ffd6e8;
+  --color-pink-light: #ffb3d9;
+  --color-pink-medium: #ff91c7;
+  --color-white: #ffffff;
+  --color-gold: #87CEEB; /* Celeste tipo Cenicienta */
+  --color-gold-dark: #5DADE2; /* Celeste más oscuro */
+  --color-lavender: #e6d9f2;
+  --color-lavender-light: #f0e6f7;
+  --color-sky-blue: #d6e9ff;
+  --color-text-dark: #4a4a4a;
+  --color-text-light: #6a6a6a;
+}
+
+/* Dark theme variables */
+.dark-theme {
+  --color-pink-pastel: #4a2a3a;
+  --color-pink-light: #6a3a5a;
+  --color-pink-medium: #8a4a7a;
+  --color-white: #2a2a2a;
+  --color-gold: #87CEEB; /* Celeste tipo Cenicienta */
+  --color-gold-dark: #5DADE2; /* Celeste más oscuro */
+  --color-lavender: #3a2a4a;
+  --color-lavender-light: #2a1a3a;
+  --color-sky-blue: #2a3a4a;
+  --color-text-dark: #e0e0e0;
+  --color-text-light: #b0b0b0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--color-pink-pastel) 0%, var(--color-lavender-light) 50%, var(--color-sky-blue) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--color-text-dark);
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-pink-pastel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-pink-medium);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-pink-light);
+}
+

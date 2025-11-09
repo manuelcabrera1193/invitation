@@ -1,0 +1,202 @@
+.header {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 214, 232, 0.85) 0%, rgba(240, 230, 247, 0.85) 50%, rgba(214, 233, 255, 0.85) 100%);
+}
+
+/* Static background image with white opacity watermark effect */
+.header-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.header-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.15;
+  filter: brightness(1.2) contrast(0.9);
+  mix-blend-mode: overlay;
+}
+
+.header-main-image {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid var(--color-gold);
+  box-shadow: 0 10px 40px rgba(135, 206, 235, 0.5);
+  margin-bottom: 2rem;
+  animation: fadeInScale 1s ease-out;
+}
+
+.header-image-container {
+  margin-bottom: 1rem;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.entrance-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.welcome-message {
+  text-align: center;
+  animation: fadeInUp 1s ease-out;
+}
+
+.welcome-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--color-text-dark);
+  margin-bottom: 3rem;
+  text-shadow: 2px 2px 4px rgba(135, 206, 235, 0.3);
+}
+
+.crown-container {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  animation: float 3s ease-in-out infinite;
+}
+
+.crown-container:hover {
+  transform: scale(1.1);
+}
+
+.crown-icon {
+  font-size: clamp(4rem, 10vw, 8rem);
+  animation: sparkle 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px var(--color-gold));
+  margin-bottom: 1rem;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 20px var(--color-gold));
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 30px var(--color-gold));
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.crown-instruction {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--color-text-dark);
+  font-weight: 600;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.header-content {
+  text-align: center;
+  z-index: 1;
+  animation: fadeInUp 1s ease-out;
+  max-width: 1000px;
+  position: relative;
+}
+
+.main-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--color-text-dark);
+  margin-bottom: 1rem;
+  text-shadow: 3px 3px 6px rgba(135, 206, 235, 0.4);
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  color: var(--color-text-dark);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+.personalized-greeting {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: var(--color-text-dark);
+  font-style: italic;
+  margin-top: 1rem;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.cta-row {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.cta-primary {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+  color: var(--color-white);
+  border: none;
+  padding: 0.9rem 1.5rem;
+  font-size: 1rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(93, 173, 226, 0.45);
+  transition: transform 0.3s ease;
+}
+.cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(93, 173, 226, 0.55);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem;
+  }
+}
+
