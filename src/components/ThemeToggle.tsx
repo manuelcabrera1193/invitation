@@ -8,13 +8,20 @@ function ThemeToggle() {
   const [isDark, setIsDark] = useState(false)
 
   useEffect(() => {
-    // Check for saved theme preference or default to light mode
+    // Check for saved theme preference, default to light mode always
     const savedTheme = localStorage.getItem('theme')
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
     
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+    if (savedTheme === 'dark') {
       setIsDark(true)
       document.documentElement.classList.add('dark-theme')
+    } else {
+      // Always default to light mode if no saved preference
+      setIsDark(false)
+      document.documentElement.classList.remove('dark-theme')
+      // Save light theme as default if not already saved
+      if (!savedTheme) {
+        localStorage.setItem('theme', 'light')
+      }
     }
   }, [])
 

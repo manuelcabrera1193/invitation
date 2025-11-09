@@ -51,12 +51,12 @@ function GuestSection() {
     }
 
     if (guestNames.length === 1) {
-      return `Querid@ ${guestNames[0]}, tienes ${guestCount} ${guestCount === 1 ? 'pase' : 'pases'} para el baile real.`
+      return `Estimados/as ${guestNames[0]}, tienes ${guestCount} ${guestCount === 1 ? 'pase' : 'pases'} para el baile real.`
     }
 
     const lastGuest = guestNames[guestNames.length - 1]
     const otherGuests = guestNames.slice(0, -1).join(', ')
-    return `Querid@s ${otherGuests} y ${lastGuest}, tienen ${guestCount} ${guestCount === 1 ? 'pase' : 'pases'} para el baile real.`
+    return `Estimados/as ${otherGuests} y ${lastGuest}, tienen ${guestCount} ${guestCount === 1 ? 'pase' : 'pases'} para el baile real.`
   }
 
   return (
@@ -65,12 +65,12 @@ function GuestSection() {
         <div className="guest-card">
           <div className="guest-icon">
             <img 
-              src="/images/carousel/carousel-33.jpeg" 
+              src="/images/carousel/carousel-v2-1.jpeg" 
               alt="Invitación"
               className="guest-image"
               onError={(e) => {
                 const target = e.target as HTMLImageElement
-                target.src = '/images/carousel/carousel-1.jpeg'
+                target.src = '/images/carousel/carousel-v2-1.jpeg'
               }}
             />
           </div>

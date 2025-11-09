@@ -48,9 +48,9 @@ function PassesBar() {
     <>
       <div className="passes-bar">
         <div className="passes-left">
-          <img src="/images/carousel/carousel-33.jpeg" alt="Invitado" className="passes-icon" onError={(e) => {
+          <img src="/images/carousel/carousel-v2-1.jpeg" alt="Invitado" className="passes-icon" onError={(e) => {
             const t = e.target as HTMLImageElement
-            t.src = '/images/carousel/carousel-1.jpeg'
+            t.src = '/images/carousel/carousel-v2-1.jpeg'
           }} />
           <div className="passes-name">{namesText}</div>
         </div>

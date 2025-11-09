@@ -1,0 +1,273 @@
+/* Fireworks container positioned at the top of the header */
+.fireworks-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Individual firework */
+.firework {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  animation: fireworkLaunch 2s ease-out infinite;
+}
+
+/* Firework particles that explode outward */
+.firework-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  animation: fireworkExplode 2s ease-out infinite;
+}
+
+/* Particle colors - using celeste and pink theme colors */
+.firework-particle:nth-child(1) {
+  background: #87CEEB;
+  box-shadow: 0 0 6px #87CEEB;
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.firework-particle:nth-child(2) {
+  background: #5DADE2;
+  box-shadow: 0 0 6px #5DADE2;
+  transform: translate(0, 0) rotate(45deg);
+}
+
+.firework-particle:nth-child(3) {
+  background: #FFB3D9;
+  box-shadow: 0 0 6px #FFB3D9;
+  transform: translate(0, 0) rotate(90deg);
+}
+
+.firework-particle:nth-child(4) {
+  background: #FF91C7;
+  box-shadow: 0 0 6px #FF91C7;
+  transform: translate(0, 0) rotate(135deg);
+}
+
+.firework-particle:nth-child(5) {
+  background: #FFD6E8;
+  box-shadow: 0 0 6px #FFD6E8;
+  transform: translate(0, 0) rotate(180deg);
+}
+
+.firework-particle:nth-child(6) {
+  background: #E6D9F2;
+  box-shadow: 0 0 6px #E6D9F2;
+  transform: translate(0, 0) rotate(225deg);
+}
+
+.firework-particle:nth-child(7) {
+  background: #D6E9FF;
+  box-shadow: 0 0 6px #D6E9FF;
+  transform: translate(0, 0) rotate(270deg);
+}
+
+.firework-particle:nth-child(8) {
+  background: #FFE5F0;
+  box-shadow: 0 0 6px #FFE5F0;
+  transform: translate(0, 0) rotate(315deg);
+}
+
+/* Launch animation - firework rises from bottom */
+@keyframes fireworkLaunch {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-200px);
+    opacity: 0;
+  }
+}
+
+/* Explosion animation - particles spread outward */
+@keyframes fireworkExplode {
+  0% {
+    transform: translate(0, 0) scale(0);
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+      calc(cos(var(--angle, 0deg)) * 80px),
+      calc(sin(var(--angle, 0deg)) * 80px)
+    ) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Individual particle positioning with angles */
+.firework-particle:nth-child(1) {
+  --angle: 0deg;
+}
+
+.firework-particle:nth-child(2) {
+  --angle: 45deg;
+}
+
+.firework-particle:nth-child(3) {
+  --angle: 90deg;
+}
+
+.firework-particle:nth-child(4) {
+  --angle: 135deg;
+}
+
+.firework-particle:nth-child(5) {
+  --angle: 180deg;
+}
+
+.firework-particle:nth-child(6) {
+  --angle: 225deg;
+}
+
+.firework-particle:nth-child(7) {
+  --angle: 270deg;
+}
+
+.firework-particle:nth-child(8) {
+  --angle: 315deg;
+}
+
+/* Enhanced explosion effect using transform */
+.firework-particle:nth-child(1) {
+  animation: fireworkExplode 2s ease-out infinite;
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.firework-particle:nth-child(2) {
+  animation: fireworkExplode 2s ease-out infinite;
+  transform: translate(0, 0) rotate(45deg);
+}
+
+.firework-particle:nth-child(3) {
+  animation: fireworkExplode 2s ease-out infinite;
+  transform: translate(0, 0) rotate(90deg);
+}
+
+.firework-particle:nth-child(4) {
+  animation: fireworkExplode 2s ease-out infinite;
+  transform: translate(0, 0) rotate(135deg);
+}
+
+.firework-particle:nth-child(5) {
+  animation: fireworkExplode 2s ease-out infinite;
+  transform: translate(0, 0) rotate(180deg);
+}
+
+.firework-particle:nth-child(6) {
+  animation: fireworkExplode 2s ease-out infinite;
+  transform: translate(0, 0) rotate(225deg);
+}
+
+.firework-particle:nth-child(7) {
+  animation: fireworkExplode 2s ease-out infinite;
+  transform: translate(0, 0) rotate(270deg);
+}
+
+.firework-particle:nth-child(8) {
+  animation: fireworkExplode 2s ease-out infinite;
+  transform: translate(0, 0) rotate(315deg);
+}
+
+/* Alternative simpler explosion using fixed distances */
+@keyframes fireworkExplode {
+  0% {
+    transform: translate(0, 0) scale(0);
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Specific particle movements */
+.firework-particle:nth-child(1) {
+  animation: explode1 2s ease-out infinite;
+}
+
+.firework-particle:nth-child(2) {
+  animation: explode2 2s ease-out infinite;
+}
+
+.firework-particle:nth-child(3) {
+  animation: explode3 2s ease-out infinite;
+}
+
+.firework-particle:nth-child(4) {
+  animation: explode4 2s ease-out infinite;
+}
+
+.firework-particle:nth-child(5) {
+  animation: explode5 2s ease-out infinite;
+}
+
+.firework-particle:nth-child(6) {
+  animation: explode6 2s ease-out infinite;
+}
+
+.firework-particle:nth-child(7) {
+  animation: explode7 2s ease-out infinite;
+}
+
+.firework-particle:nth-child(8) {
+  animation: explode8 2s ease-out infinite;
+}
+
+@keyframes explode1 {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(60px, 0) scale(1.5); opacity: 0; }
+}
+
+@keyframes explode2 {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(42px, -42px) scale(1.5); opacity: 0; }
+}
+
+@keyframes explode3 {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(0, -60px) scale(1.5); opacity: 0; }
+}
+
+@keyframes explode4 {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(-42px, -42px) scale(1.5); opacity: 0; }
+}
+
+@keyframes explode5 {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(-60px, 0) scale(1.5); opacity: 0; }
+}
+
+@keyframes explode6 {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(-42px, 42px) scale(1.5); opacity: 0; }
+}
+
+@keyframes explode7 {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(0, 60px) scale(1.5); opacity: 0; }
+}
+
+@keyframes explode8 {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(42px, 42px) scale(1.5); opacity: 0; }
+}
+

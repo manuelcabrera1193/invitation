@@ -6,22 +6,23 @@ import './Gallery.css'
  */
 function Gallery() {
   // Main photos for carousel - Place these in /public/images/carousel/
-  // Name them: carousel-1.jpeg, carousel-2.jpeg, carousel-3.jpeg, etc.
-  // Automatically generates array for available photos (up to 33)
-  const maxPhotos = 33
+  // Name them: carousel-v2-1.jpeg, carousel-v2-2.jpeg, carousel-v2-3.jpeg, etc.
+  // Dynamically detects all available photos in the carousel folder
+  const MAX_PHOTOS_TO_CHECK = 50 // Maximum number of photos to check
   const [availablePhotos, setAvailablePhotos] = useState<Array<{ id: number; src: string; alt: string }>>([])
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
 
-  // Load available images - check which ones exist
+  // Load available images - dynamically check which ones exist
   useEffect(() => {
     const checkImages = async () => {
       const photos: Array<{ id: number; src: string; alt: string }> = []
       const checkPromises: Promise<void>[] = []
       
-      for (let i = 1; i <= maxPhotos; i++) {
+      // Check for images from 1 to MAX_PHOTOS_TO_CHECK
+      for (let i = 1; i <= MAX_PHOTOS_TO_CHECK; i++) {
         const photoNumber = i
-        const src = `/images/carousel/carousel-${photoNumber}.jpeg`
+        const src = `/images/carousel/carousel-v2-${photoNumber}.jpeg`
         
         const checkPromise = new Promise<void>((resolve) => {
           const img = new Image()

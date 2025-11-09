@@ -1,5 +1,5 @@
 import './InfoSection.css'
-import { EVENT_DATE, EVENT_LOCATION, EVENT_ADDRESS, WHATSAPP_NUMBER } from '../constants/eventConfig'
+import { EVENT_DATE, EVENT_LOCATION, EVENT_ADDRESS, WHATSAPP_NUMBER, GOOGLE_MAPS_URL } from '../constants/eventConfig'
 
 interface InfoSectionProps {
   guestCount: number
@@ -121,9 +121,7 @@ function InfoSection({ guestCount }: InfoSectionProps) {
             <button 
               className="location-button"
               onClick={() => {
-                const fullAddress = `${eventLocation}, ${eventAddress}`
-                const encodedAddress = encodeURIComponent(fullAddress)
-                window.open(`https://www.google.com/maps/search/?api=1&query=${encodedAddress}`, '_blank')
+                window.open(GOOGLE_MAPS_URL, '_blank')
               }}
               aria-label="Abrir en Google Maps"
             >
@@ -146,7 +144,7 @@ function InfoSection({ guestCount }: InfoSectionProps) {
             </div>
             <h3 className="info-title">Código de Vestimenta</h3>
             <p className="info-text">
-              Casual, nada de vestidos de princesas
+              Casual, la idea es divertirnos y disfrutar de la noche.
             </p>
           </div>
         </div>

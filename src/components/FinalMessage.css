@@ -1,20 +1,40 @@
 .final-message-section {
+  position: relative;
   padding: 4rem 2rem;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 214, 232, 0.3);
   backdrop-filter: blur(10px);
   margin: 2rem auto;
   max-width: 900px;
   border-radius: 30px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Background image with watermark effect maintaining pink tone */
+.final-message-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-image: url('/images/carousel/carousel-v2-5.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.6;
+  filter: brightness(1.05) contrast(1.0) saturate(1.1);
+  mix-blend-mode: normal;
 }
 
 .final-message-container {
   max-width: 700px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
 .message-card {
-  background: linear-gradient(135deg, var(--color-pink-pastel) 0%, var(--color-lavender-light) 100%);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
   padding: 3rem 2rem;
   border-radius: 30px;
   text-align: center;
@@ -45,29 +65,60 @@
 }
 
 .message-icon {
-  font-size: 3rem;
-  margin-bottom: 1.5rem;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  margin-bottom: 2rem;
   position: relative;
   z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carriage-icon {
+  width: 180px;
+  height: 180px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2)) 
+          drop-shadow(0 0 20px rgba(135, 206, 235, 0.3));
+  animation: floatCarriage 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 2px rgba(135, 206, 235, 0.2);
+}
+
+.carriage-icon:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.3)) 
+          drop-shadow(0 0 30px rgba(135, 206, 235, 0.5));
+}
+
+@keyframes floatCarriage {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
 }
 
 .message-text {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-size: clamp(1.4rem, 3vw, 2rem);
   color: var(--color-text-dark);
   line-height: 1.8;
   margin-bottom: 2rem;
   font-style: italic;
   position: relative;
   z-index: 1;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8), 0 0 8px rgba(255, 255, 255, 0.5);
 }
 
 .message-signature {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
   color: var(--color-text-dark);
-  text-shadow: 2px 2px 4px rgba(135, 206, 235, 0.3);
+  text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.9), 0 0 10px rgba(255, 255, 255, 0.6);
   position: relative;
   z-index: 1;
 }

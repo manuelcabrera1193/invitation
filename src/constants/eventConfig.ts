@@ -10,6 +10,7 @@ export const EVENT_END_DATE = new Date('2025-11-23T22:00:00')
 // Event location information
 export const EVENT_LOCATION = 'ANMIKA - Elvira García y García 530, Trujillo 13001'
 export const EVENT_ADDRESS = 'Dirección del salón' // Update with actual address
+export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/ADjXd4yQB1hLP3CA7' // Google Maps link for the event location
 
 // WhatsApp configuration
 export const WHATSAPP_NUMBER = '+51968762062' // Update with actual WhatsApp number (without +, spaces, or special characters)

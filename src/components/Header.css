@@ -6,24 +6,46 @@
   justify-content: center;
   padding: 2rem;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(255, 214, 232, 0.85) 0%, rgba(240, 230, 247, 0.85) 50%, rgba(214, 233, 255, 0.85) 100%);
+  background: rgba(255, 214, 232, 0.3);
 }
 
-/* Static background image with white opacity watermark effect */
+/* Castle background image with increased visibility but maintaining pink tone */
 .header-background {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  filter: brightness(1.05) contrast(1.0) saturate(1.1);
+  mix-blend-mode: normal;
+  /* Mobile: use mobile-optimized castle image */
+  background-image: url('/images/decorations/fondo de castillo mobil.jpg');
 }
 
-.header-bg-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.15;
-  filter: brightness(1.2) contrast(0.9);
-  mix-blend-mode: overlay;
+/* Tablet and Desktop: use full castle image */
+@media (min-width: 601px) {
+  .header-background {
+    background-image: url('/images/decorations/fondo de castillo.jpg');
+  }
+}
+
+/* Princesses layer at the bottom without gradient */
+.header-princesses {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  min-height: 200px;
+  z-index: 0;
+  background-image: url('/images/decorations/princesas.png');
+  background-size: contain;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  opacity: 0.9;
 }
 
 .header-main-image {
@@ -130,6 +152,11 @@
   animation: fadeInUp 1s ease-out;
   max-width: 1000px;
   position: relative;
+  padding: 2.5rem 2rem;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
 .main-title {
@@ -148,6 +175,20 @@
   font-weight: 600;
   margin-bottom: 1rem;
   text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.birthday-age-image {
+  height: 1.2em;
+  width: auto;
+  vertical-align: middle;
+  display: inline-block;
+  animation: bounceIn 0.8s ease-out;
+  filter: drop-shadow(0 2px 4px rgba(135, 206, 235, 0.3));
 }
 
 .personalized-greeting {
@@ -157,6 +198,7 @@
   font-style: italic;
   margin-top: 1rem;
   text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+  animation: slideInRightBounce 1s ease-out;
 }
 
 .cta-row {
@@ -177,10 +219,13 @@
   cursor: pointer;
   box-shadow: 0 8px 26px rgba(93, 173, 226, 0.45);
   transition: transform 0.3s ease;
+  animation: pulseGlow 2s ease-in-out infinite;
+  position: relative;
 }
 .cta-primary:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.05);
   box-shadow: 0 10px 30px rgba(93, 173, 226, 0.55);
+  animation: pulseGlow 1.5s ease-in-out infinite;
 }
 
 @keyframes fadeInUp {
@@ -191,6 +236,58 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Animation for the birthday age image (number 5) */
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(-20px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) translateY(5px);
+  }
+  70% {
+    transform: scale(0.95) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Animation for personalized greeting - slides in from right with bounce */
+@keyframes slideInRightBounce {
+  0% {
+    opacity: 0;
+    transform: translateX(100px) scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-10px) scale(1.05);
+  }
+  80% {
+    transform: translateX(5px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Pulse animation for CTA button to draw attention */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 26px rgba(93, 173, 226, 0.45),
+                0 0 0 0 rgba(135, 206, 235, 0.7);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 8px 26px rgba(93, 173, 226, 0.6),
+                0 0 20px 8px rgba(135, 206, 235, 0.4);
   }
 }
 
