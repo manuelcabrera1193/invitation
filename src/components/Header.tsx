@@ -49,7 +49,7 @@ function Header({ guestName }: HeaderProps) {
         )}
         <div className="cta-row">
           <button className="cta-primary" onClick={scrollToPasses}>
-            ✨ Descubre tus pases mágicos ✨
+            ✨ Descubre tus pases ✨
           </button>
         </div>
       </div>

@@ -13,7 +13,7 @@ export const EVENT_ADDRESS = 'Dirección del salón' // Update with actual addre
 export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/ADjXd4yQB1hLP3CA7' // Google Maps link for the event location
 
 // WhatsApp configuration
-export const WHATSAPP_NUMBER = '+51968762062' // Update with actual WhatsApp number (without +, spaces, or special characters)
+export const WHATSAPP_NUMBER = '+51930127762' // Update with actual WhatsApp number (without +, spaces, or special characters)
 
 // Event details for calendar
 export const EVENT_TITLE = 'Cumpleaños de Alexa Victoria - 5 Años'
